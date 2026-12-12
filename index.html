@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ریاضی هوشمند هشتم • فصل ۳: چندضلعی‌ها</title>
+    <style>
+        /* ==================== متغیرهای تم تیره (پیش‌فرض مدرن) ==================== */
+        :root {
+            --bg-body: #090e1a;
+            --bg-header: rgba(13, 20, 38, 0.92);
+            --bg-surface: #11192e;
+            --bg-card: #17223b;
+            --bg-card-alt: #0d1527;
+            --bg-hover: #213052;
+            --border: rgba(148, 163, 184, 0.2);
+            --border-strong: rgba(148, 163, 184, 0.38);
+            --text-main: #f8fafc;
+            --text-sub: #cbd5e1;
+            --text-muted: #94a3b8;
+            --cyan: #38bdf8;
+            --cyan-soft: rgba(56, 189, 248, 0.14);
+            --blue: #3b82f6;
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.15);
+            --gold: #facc15;
+            --gold-soft: rgba(250, 204, 21, 0.15);
+            --purple: #a855f7;
+            --purple-soft: rgba(168, 85, 247, 0.16);
+            --rose: #fb7185;
+            --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+            --hero-grad: linear-gradient(135deg, rgba(30, 58, 138, 0.45) 0%, rgba(15, 23, 42, 0.92) 60%, rgba(88, 28, 135, 0.35) 100%);
+            --olympiad-grad: linear-gradient(135deg, rgba(79, 70, 229, 0.22) 0%, rgba(23, 34, 59, 0.96) 55%, rgba(234, 179, 8, 0.18) 100%);
+        }
+
+        /* ==================== متغیرهای تم روشن (مناسب تخته هوشمند کلاس) ==================== */
+        [data-theme="light"] {
+            --bg-body: #f1f5f9;
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-alt: #f8fafc;
+            --bg-hover: #e2e8f0;
+            --border: rgba(15, 23, 42, 0.11);
+            --border-strong: rgba(15, 23, 42, 0.22);
+            --text-main: #0f172a;
+            --text-sub: #334155;
+            --text-muted: #64748b;
+            --cyan: #0284c7;
+            --cyan-soft: rgba(2, 132, 199, 0.1);
+            --blue: #2563eb;
+            --emerald: #059669;
+            --emerald-soft: rgba(5, 150, 105, 0.12);
+            --gold: #d97706;
+            --gold-soft: rgba(217, 119, 6, 0.12);
+            --purple: #7c3aed;
+            --purple-soft: rgba(124, 58, 237, 0.12);
+            --rose: #e11d48;
+            --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+            --hero-grad: linear-gradient(135deg, rgba(224, 242, 254, 0.9) 0%, rgba(255, 255, 255, 0.98) 60%, rgba(243, 232, 255, 0.85) 100%);
+            --olympiad-grad: linear-gradient(135deg, rgba(238, 242, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 55%, rgba(254, 243, 199, 0.8) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==================== نوار ناوبری بالا ==================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--bg-header);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--cyan), #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.32);
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            font-size: 1.08rem;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .brand-text p {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin-top: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--cyan);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.accent {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ==================== کانتینر اصلی ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 16px 36px 16px;
+        }
+
+        /* ==================== بخش هیرو و پیشرفت فصل ==================== */
+        .hero {
+            background: var(--hero-grad);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .hero {
+                grid-template-columns: 1.4fr 1fr;
+                align-items: center;
+                padding: 28px 32px;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--cyan-soft);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font-size: 0.76rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 1.85rem;
+            }
+        }
+
+        .hero-desc {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stat-chip {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 7px 13px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 900;
+            box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(56, 189, 248, 0.45);
+        }
+
+        /* کارت پیشرفت فصل */
+        .progress-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .prog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .prog-title {
+            font-size: 0.9rem;
+            font-weight: 900;
+        }
+
+        .prog-pct {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--emerald);
+        }
+
+        .prog-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-card-alt);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .prog-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan), var(--emerald));
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .prog-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        /* ==================== نوار فیلترها ==================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading {
+            font-size: 1.05rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-sub);
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--cyan);
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background: var(--cyan);
+            color: #0b1120;
+            border-color: var(--cyan);
+        }
+
+        /* ==================== شبکه کارت‌های دروس ==================== */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 720px) {
+            .modules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .module-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cyan);
+        }
+
+        .module-card.completed {
+            border-color: var(--emerald);
+        }
+
+        /* کارت ویژه تیزهوشان */
+        .module-card.featured {
+            background: var(--olympiad-grad);
+            border: 2px solid var(--gold);
+        }
+
+        @media (min-width: 720px) {
+            .module-card.featured {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .module-card.hidden {
+            display: none;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-icon-wrap {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .badge-free {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid var(--emerald);
+        }
+
+        .badge-demo {
+            background: var(--cyan-soft);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+        }
+
+        .badge-gold {
+            background: var(--gold-soft);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .badge-num {
+            background: var(--bg-card-alt);
+            color: var(--text-sub);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.12rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .card-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .card-bullets li {
+            font-size: 0.82rem;
+            color: var(--text-sub);
+            line-height: 1.65;
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+
+        .card-bullets li::before {
+            content: "◆";
+            color: var(--cyan);
+            font-size: 0.65rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .module-card.featured .card-bullets li::before {
+            color: var(--gold);
+        }
+
+        .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-sub);
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .check-label:hover {
+            border-color: var(--emerald);
+        }
+
+        .check-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--emerald);
+            cursor: pointer;
+        }
+
+        .enter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 900;
+            transition: all 0.2s ease;
+        }
+
+        .enter-btn:hover {
+            filter: brightness(1.08);
+            transform: translateX(-2px);
+        }
+
+        .module-card.featured .enter-btn {
+            background: linear-gradient(135deg, #f59e0b, #eab308);
+            color: #0b1120;
+        }
+
+        /* ==================== مودال راهنمای معلم و نصب ==================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(5, 8, 18, 0.78);
+            backdrop-filter: blur(6px);
+            padding: 16px;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 22px;
+            max-width: 640px;
+            width: 100%;
+            padding: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .folder-tree {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-family: monospace;
+            font-size: 0.84rem;
+            direction: ltr;
+            text-align: left;
+            color: var(--cyan);
+            line-height: 1.8;
+            margin: 10px 0 14px 0;
+        }
+
+        .guide-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .guide-item {
+            background: var(--bg-card-alt);
+            border-right: 4px solid var(--cyan);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: var(--text-sub);
+        }
+
+        /* ==================== فوتر و پیام اعلان ==================== */
+        .app-footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 16px 28px 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reset-btn:hover {
+            border-color: var(--rose);
+            color: var(--rose);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--emerald);
+            color: #0b1120;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 900;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            z-index: 120;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== نوار بالای صفحه ==================== -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                        <polygon points="16,3 28,11 24,26 8,26 4,11" stroke="#ffffff" stroke-width="2.6" fill="rgba(255,255,255,0.18)" stroke-linejoin="round"/>
+                        <circle cx="16" cy="16" r="3" fill="#facc15"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>ریاضی هوشمند هشتم</h1>
+                    <p>فصل ۳ • چندضلعی‌ها (نسخه آزمایشی MVP)</p>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-btn accent" onclick="openModal()">
+                    <span>📘</span>
+                    <span>راهنمای معلم و نصب</span>
+                </button>
+                <button class="nav-btn" onclick="toggleTheme()">
+                    <span id="themeIcon">☀️</span>
+                    <span id="themeText">حالت روشن</span>
+                </button>
+                <button class="nav-btn" onclick="toggleFullscreen()">
+                    <span>⛶</span>
+                    <span>تمام‌صفحه</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== محتوای اصلی ==================== -->
+    <main class="container">
+
+        <!-- بخش هیرو و نوار پیشرفت -->
+        <section class="hero">
+            <div>
+                <div class="hero-badge">
+                    <span>✨</span>
+                    <span>پلتفرم تدریس تعاملی مدارس هوشمند و تیزهوشان</span>
+                </div>
+                <h2 class="hero-title">فصل ۳: دنیای شگفت‌انگیز چندضلعی‌ها</h2>
+                <p class="hero-desc">
+                    مجموعه کامل ۴ درس کتاب درسی به همراه بخش ویژه تیزهوشان و المپیاد؛ طراحی‌شده برای تدریس زنده روی تخته هوشمند کلاس و یادگیری عمیق روی موبایل و تبلت.
+                </p>
+
+                <div class="hero-stats">
+                    <span class="stat-chip">📚 ۵ ماژول تعاملی</span>
+                    <span class="stat-chip">🔬 ۱۵+ شبیه‌ساز آزمایشگاهی</span>
+                    <span class="stat-chip">🏆 ۲۶ سوال آزمونک و چالش</span>
+                </div>
+
+                <a href="lesson1.html" class="cta-btn">
+                    <span>شروع از درس ۱</span>
+                    <span>←</span>
+                </a>
+            </div>
+
+            <!-- کارت پیشرفت -->
+            <div class="progress-card">
+                <div class="prog-head">
+                    <span class="prog-title">📊 پیشرفت شما در فصل ۳</span>
+                    <span class="prog-pct" id="progPct">۰٪</span>
+                </div>
+                <div class="prog-bar-bg">
+                    <div class="prog-bar-fill" id="progBarFill"></div>
+                </div>
+                <p class="prog-sub" id="progSubText">
+                    ۰ از ۵ بخش تکمیل شده است. پس از تدریس یا مطالعه هر بخش، تیک «تکمیل شد» آن را بزنید.
+                </p>
+            </div>
+        </section>
+
+        <!-- نوار فیلترها -->
+        <div class="filter-bar">
+            <h3 class="section-heading">🗂️ فهرست ماژول‌های فصل ۳</h3>
+            <div class="filter-pills">
+                <button class="filter-btn active" onclick="filterModules('all', this)">همه بخش‌ها (۵)</button>
+                <button class="filter-btn" onclick="filterModules('book', this)">دروس کتاب درسی (۴)</button>
+                <button class="filter-btn" onclick="filterModules('gifted', this)">ویژه تیزهوشان (۱)</button>
+            </div>
+        </div>
+
+        <!-- شبکه ۵ کارت ماژول‌ها -->
+        <section class="modules-grid" id="modulesGrid">
+
+            <!-- کارت ۱: درس ۱ -->
+            <article class="module-card" data-category="book" data-id="m1">
+                <div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">
+                            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                                <polygon points="20,4 35,14 30,33 10,33 5,14" stroke="#38bdf8" stroke-width="2.5" fill="rgba(56,189,248,0.16)"/>
+                                <line x1="20" y1="4" x2="10" y2="33" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3 2"/>
+                                <line x1="20" y1="4" x2="30" y2="33" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3 2"/>
+                            </svg>
+                        </div>
+                        <div class="badges-row">
+                            <span class="badge badge-num">درس ۱</span>
+                            <span class="badge badge-free">رایگان</span>
+                        </div>
+                    </div>
+                    <h3 class="card-title" style="margin-top:12px;">درس ۱: چندضلعی‌ها و تقارن</h3>
+                    <ul class="card-bullets">
+                        <li>آزمایشگاه محدب و غیرمحدب همراه با شبیه‌ساز لامپ‌ها (سوال ۱۳)</li>
+                        <li>مثلث‌بندی تعاملی و کشف فرمول مجموع زاویه‌های داخلی</li>
+                        <li>آزمایشگاه تقارن محوری و چرخش ۱۸۰ درجه (تقارن مرکزی)</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <label class="check-label">
+                        <input type="checkbox" onchange="toggleComplete('m1', this.checked)">
+                        <span>تکمیل شد / تدریس شد</span>
+                    </label>
+                    <a href="lesson1.html" class="enter-btn">
+                        <span>ورود به درس</span>
+                        <span>←</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- کارت ۲: درس ۲ -->
+            <article class="module-card" data-category="book" data-id="m2">
+                <div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">
+                            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                                <line x1="5" y1="13" x2="35" y2="13" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+                                <line x1="5" y1="27" x2="35" y2="27" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+                                <line x1="27" y1="5" x2="13" y2="35" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"/>
+                                <circle cx="23.2" cy="13" r="2.5" fill="#34d399"/>
+                                <circle cx="16.8" cy="27" r="2.5" fill="#34d399"/>
+                            </svg>
+                        </div>
+                        <div class="badges-row">
+                            <span class="badge badge-num">درس ۲</span>
+                            <span class="badge badge-demo">نسخه دمو (باز)</span>
+                        </div>
+                    </div>
+                    <h3 class="card-title" style="margin-top:12px;">درس ۲: توازی و تعامد</h3>
+                    <ul class="card-bullets">
+                        <li>خطوط موازی و مورب متحرک با تشخیص خودکار زاویه‌های F و Z</li>
+                        <li>نقاله مجازی قابل جابه‌جایی و حالت تعامد ۹۰ درجه</li>
+                        <li>کار در کلاس تعاملی شکل M و تمرین‌های جبری شب امتحان</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <label class="check-label">
+                        <input type="checkbox" onchange="toggleComplete('m2', this.checked)">
+                        <span>تکمیل شد / تدریس شد</span>
+                    </label>
+                    <a href="lesson2.html" class="enter-btn">
+                        <span>ورود به درس</span>
+                        <span>←</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- کارت ۳: درس ۳ -->
+            <article class="module-card" data-category="book" data-id="m3">
+                <div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">
+                            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                                <polygon points="20,5 35,20 20,35 5,20" stroke="#38bdf8" stroke-width="2.5" fill="rgba(56,189,248,0.16)"/>
+                                <line x1="20" y1="5" x2="20" y2="35" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3 2"/>
+                                <line x1="5" y1="20" x2="35" y2="20" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3 2"/>
+                                <rect x="20" y="15" width="5" height="5" stroke="#34d399" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="badges-row">
+                            <span class="badge badge-num">درس ۳</span>
+                            <span class="badge badge-demo">نسخه دمو (باز)</span>
+                        </div>
+                    </div>
+                    <h3 class="card-title" style="margin-top:12px;">درس ۳: چهارضلعی‌ها</h3>
+                    <ul class="card-bullets">
+                        <li>تبدیل زنده متوازی‌الاضلاع به مستطیل، لوزی و مربع با اسلایدر</li>
+                        <li>آزمایشگاه قطرها، نیم‌قطرها و تشخیص‌دهنده هوشمند شکل</li>
+                        <li>شجره‌نامه چهارضلعی‌ها و بازی «کارآگاه قطرها»</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <label class="check-label">
+                        <input type="checkbox" onchange="toggleComplete('m3', this.checked)">
+                        <span>تکمیل شد / تدریس شد</span>
+                    </label>
+                    <a href="lesson3.html" class="enter-btn">
+                        <span>ورود به درس</span>
+                        <span>←</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- کارت ۴: درس ۴ -->
+            <article class="module-card" data-category="book" data-id="m4">
+                <div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap">
+                            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                                <polygon points="20,8 32,18 27,32 13,32 8,18" stroke="#38bdf8" stroke-width="2.4" fill="rgba(56,189,248,0.15)"/>
+                                <line x1="27" y1="32" x2="38" y2="32" stroke="#fb923c" stroke-width="2.4" stroke-dasharray="3 2"/>
+                                <path d="M 33 32 A 6 6 0 0 0 29 26" stroke="#fb923c" stroke-width="2.2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="badges-row">
+                            <span class="badge badge-num">درس ۴</span>
+                            <span class="badge badge-demo">نسخه دمو (باز)</span>
+                        </div>
+                    </div>
+                    <h3 class="card-title" style="margin-top:12px;">درس ۴: زاویه‌های داخلی و خارجی</h3>
+                    <ul class="card-bullets">
+                        <li>اثبات شهودی ۳۶۰ درجه بودن زوایای خارجی با انیمیشن جمع شدن شکل</li>
+                        <li>شبیه‌ساز حرکت دور محیط چندضلعی و شمارنده چرخش کل</li>
+                        <li>بزرگ‌نمایی رابطه مکمل در رأس و جدول چندضلعی‌های منتظم</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <label class="check-label">
+                        <input type="checkbox" onchange="toggleComplete('m4', this.checked)">
+                        <span>تکمیل شد / تدریس شد</span>
+                    </label>
+                    <a href="lesson4.html" class="enter-btn">
+                        <span>ورود به درس</span>
+                        <span>←</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- کارت ۵: بخش ویژه تیزهوشان و المپیاد -->
+            <article class="module-card featured" data-category="gifted" data-id="m5">
+                <div>
+                    <div class="card-top">
+                        <div class="card-icon-wrap" style="border-color: var(--gold);">
+                            <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+                                <polygon points="20,4 24.5,14.5 36,15.5 27,23 30,34.5 20,28.5 10,34.5 13,23 4,15.5 15.5,14.5" stroke="#facc15" stroke-width="2.4" fill="rgba(250,204,21,0.22)" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="badges-row">
+                            <span class="badge badge-gold">🏆 ویژه سمپاد و المپیاد</span>
+                        </div>
+                    </div>
+                    <h3 class="card-title" style="margin-top:12px; color:var(--gold);">بخش ویژه تیزهوشان و المپیاد (مطالب تکمیلی فصل ۳)</h3>
+                    <ul class="card-bullets">
+                        <li>۳ آزمایشگاه پیشرفته: گراف قطرها، قانون زیگزاگ خطوط موازی و اثبات ستاره پنج‌پر (۱۸۰°)</li>
+                        <li>۶ کارت ارتباط فصل ۳ با ریاضی نهم، هندسه دهم و المپیاد (کاشی‌کاری، تالس، چهارضلعی محاطی)</li>
+                        <li>۴ چالش سنگین سطح سمپاد با راهنمایی مرحله‌به‌مرحله + آزمون ۶ سوالی زمان‌دار</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <label class="check-label">
+                        <input type="checkbox" onchange="toggleComplete('m5', this.checked)">
+                        <span>تکمیل شد / تدریس شد</span>
+                    </label>
+                    <a href="olympiad.html" class="enter-btn">
+                        <span>ورود به بخش تیزهوشان</span>
+                        <span>←</span>
+                    </a>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- ==================== فوتر ==================== -->
+    <footer class="app-footer">
+        <div>پلتفرم آموزش تعاملی <strong>ریاضی هوشمند هشتم</strong> • نسخه آزمایشی فصل ۳</div>
+        <button class="reset-btn" onclick="resetProgress()">↺ بازنشانی تیک‌های پیشرفت</button>
+    </footer>
+
+    <!-- ==================== مودال راهنمای معلم و ساختار فایل‌ها ==================== -->
+    <div class="modal-overlay" id="guideModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 style="font-size:1.05rem; font-weight:900;">📘 راهنمای معلم و ساختار پوشه برای بارگذاری</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+
+            <h4 style="font-size:0.88rem; font-weight:900; color:var(--cyan); margin-bottom:8px;">۱. ساختار استاندارد ۴ تبه در تمام درس‌ها:</h4>
+            <div class="guide-list">
+                <div class="guide-item"><strong>🔬 تب ۱ (آزمایشگاه تعاملی):</strong> برای تدریس زنده معلم روی تخته هوشمند و کشف مفاهیم بدون نیاز به نصب نرم‌افزار.</div>
+                <div class="guide-item"><strong>📝 تب ۲ (کار در کلاس):</strong> تمرین‌های تعاملی با تولید سوال تصادفی برای مشارکت دانش‌آموزان سر کلاس.</div>
+                <div class="guide-item"><strong>🎯 تب ۳ (تمرین شب امتحان):</strong> حل گام‌به‌گام سوالات پرتکرار امتحانی (با دکمه نمایش مرحله بعد).</div>
+                <div class="guide-item"><strong>✅ تب ۴ (آزمونک):</strong> خودسنجی سریع با تصحیح آنی و نمایش دلیل پاسخ درست.</div>
+            </div>
+
+            <h4 style="font-size:0.88rem; font-weight:900; color:var(--gold); margin-bottom:4px;">۲. نام‌گذاری دقیق فایل‌ها در یک پوشه (برای تست و آپلود):</h4>
+            <p style="font-size:0.8rem; color:var(--text-sub); line-height:1.6;">
+                برای اینکه لینک‌های این صفحه اصلی به درستی باز شوند، هر ۶ فایل HTML را با دقیقاً همین نام‌ها کنار هم در یک پوشه قرار دهید:
+            </p>
+            <div class="folder-tree">
+                📁 riazi-8-ch3/<br>
+                ├── index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(همین صفحه اصلی)<br>
+                ├── lesson1.html &nbsp;&nbsp;&nbsp;(درس ۱: چندضلعی‌ها و تقارن)<br>
+                ├── lesson2.html &nbsp;&nbsp;&nbsp;(درس ۲: توازی و تعامد)<br>
+                ├── lesson3.html &nbsp;&nbsp;&nbsp;(درس ۳: چهارضلعی‌ها)<br>
+                ├── lesson4.html &nbsp;&nbsp;&nbsp;(درس ۴: زاویه‌های داخلی و خارجی)<br>
+                └── olympiad.html &nbsp;&nbsp;(بخش ویژه تیزهوشان و المپیاد)
+            </div>
+
+            <button class="cta-btn" style="width:100%; padding:10px;" onclick="closeModal()">متوجه شدم</button>
+        </div>
+    </div>
+
+    <!-- پیام اعلان (Toast) -->
+    <div class="toast" id="toastBox">تغییرات ذخیره شد</div>
+
+    <script>
+        const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        function toFa(v) { return String(v).replace(/\d/g, d => FA_DIGITS[d]); }
+
+        const STORAGE_KEY_PROG = 'riazi8_ch3_progress_v1';
+        const STORAGE_KEY_THEME = 'riazi8_ch3_theme_v1';
+        const MODULE_IDS = ['m1', 'm2', 'm3', 'm4', 'm5'];
+
+        /* ==================== مدیریت تم روشن / تیره ==================== */
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const isDark = theme === 'dark';
+            document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+            document.getElementById('themeText').textContent = isDark ? 'حالت روشن' : 'حالت تیره';
+            try { localStorage.setItem(STORAGE_KEY_THEME, theme); } catch (e) {}
+        }
+
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme');
+            applyTheme(cur === 'dark' ? 'light' : 'dark');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen().catch(() => {});
+        }
+
+        /* ==================== مدیریت پیشرفت فصل در localStorage ==================== */
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_PROG);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveProgress(data) {
+            try { localStorage.setItem(STORAGE_KEY_PROG, JSON.stringify(data)); } catch (e) {}
+        }
+
+        function updateProgressUI() {
+            const prog = loadProgress();
+            let doneCount = 0;
+
+            MODULE_IDS.forEach(id => {
+                const card = document.querySelector(`.module-card[data-id="${id}"]`);
+                const chk = card ? card.querySelector('input[type="checkbox"]') : null;
+                const isDone = Boolean(prog[id]);
+                if (isDone) doneCount++;
+                if (chk) chk.checked = isDone;
+                if (card) card.classList.toggle('completed', isDone);
+            });
+
+            const pct = Math.round((doneCount / MODULE_IDS.length) * 100);
+            document.getElementById('progPct').textContent = toFa(pct) + '٪';
+            document.getElementById('progBarFill').style.width = pct + '%';
+
+            const sub = document.getElementById('progSubText');
+            if (doneCount === MODULE_IDS.length) {
+                sub.textContent = '🎉 تبریک! تمام ۵ بخش فصل ۳ (از جمله بخش تیزهوشان) تکمیل شد!';
+            } else {
+                sub.textContent = `${toFa(doneCount)} از ۵ بخش تکمیل شده است. پس از تدریس یا مطالعه هر بخش، تیک «تکمیل شد» آن را بزنید.`;
+            }
+        }
+
+        function toggleComplete(id, checked) {
+            const prog = loadProgress();
+            prog[id] = checked;
+            saveProgress(prog);
+            updateProgressUI();
+            showToast(checked ? '✅ بخش به عنوان تکمیل‌شده ذخیره شد' : 'وضعیت بخش به‌روزرسانی شد');
+        }
+
+        function resetProgress() {
+            saveProgress({});
+            updateProgressUI();
+            showToast('↺ تمام تیک‌های پیشرفت بازنشانی شدند');
+        }
+
+        /* ==================== فیلتر ماژول‌ها ==================== */
+        function filterModules(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.module-card').forEach(card => {
+                const match = cat === 'all' || card.getAttribute('data-category') === cat;
+                card.classList.toggle('hidden', !match);
+            });
+        }
+
+        /* ==================== مودال و اعلان ==================== */
+        function openModal() {
+            document.getElementById('guideModal').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('guideModal').classList.remove('open');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toastBox');
+            t.textContent = msg;
+            t.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        /* ==================== راه‌اندازی اولیه ==================== */
+        window.onload = function () {
+            try {
+                const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+                if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+            } catch (e) {}
+            updateProgressUI();
+        };
+    </script>
+</body>
+</html>

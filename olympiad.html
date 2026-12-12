@@ -1,0 +1,1647 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ریاضی هوشمند هشتم — فصل ۳: بخش ویژه تیزهوشان و المپیاد</title>
+    <style>
+        /* ==================== متغیرهای تم تیره المپیادی (پیش‌فرض: سرمه‌ای-طلایی) ==================== */
+        :root {
+            --bg-body: #090d1a;
+            --bg-header: rgba(13, 19, 36, 0.96);
+            --bg-card: #151e34;
+            --bg-card-alt: #0d1426;
+            --bg-hover: #212e4d;
+            --border: rgba(148, 163, 184, 0.22);
+            --border-strong: rgba(250, 204, 21, 0.35);
+            --text-main: #f8fafc;
+            --text-sub: #cbd5e1;
+            --text-muted: #94a3b8;
+            --gold: #facc15;
+            --gold-soft: rgba(250, 204, 21, 0.16);
+            --indigo: #818cf8;
+            --indigo-soft: rgba(129, 140, 248, 0.16);
+            --cyan: #38bdf8;
+            --cyan-soft: rgba(56, 189, 248, 0.16);
+            --orange: #fb923c;
+            --orange-soft: rgba(251, 146, 60, 0.18);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.16);
+            --rose: #fb7185;
+            --rose-soft: rgba(251, 113, 133, 0.16);
+            --canvas-bg: #070b15;
+            --line-main: #e2e8f0;
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+        }
+
+        /* ==================== متغیرهای تم روشن (مناسب تخته هوشمند و ویدئو پروژکتور) ==================== */
+        [data-theme="light"] {
+            --bg-body: #f1f5f9;
+            --bg-header: rgba(255, 255, 255, 0.96);
+            --bg-card: #ffffff;
+            --bg-card-alt: #f8fafc;
+            --bg-hover: #e2e8f0;
+            --border: rgba(15, 23, 42, 0.12);
+            --border-strong: rgba(217, 119, 6, 0.35);
+            --text-main: #0f172a;
+            --text-sub: #334155;
+            --text-muted: #64748b;
+            --gold: #d97706;
+            --gold-soft: rgba(217, 119, 6, 0.12);
+            --indigo: #4f46e5;
+            --indigo-soft: rgba(79, 70, 229, 0.12);
+            --cyan: #0284c7;
+            --cyan-soft: rgba(2, 132, 199, 0.12);
+            --orange: #ea580c;
+            --orange-soft: rgba(234, 88, 12, 0.14);
+            --emerald: #059669;
+            --emerald-soft: rgba(5, 150, 105, 0.12);
+            --rose: #e11d48;
+            --rose-soft: rgba(225, 29, 72, 0.12);
+            --canvas-bg: #f8fafc;
+            --line-main: #1e293b;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* ==================== هدر و نوار ۴ تبه ==================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+        }
+
+        .header-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-title {
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--gold);
+        }
+
+        .tabs-bar {
+            max-width: 1240px;
+            margin: 10px auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .tabs-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+        }
+
+        .tab-btn {
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-sub);
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--gold);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            border-color: var(--gold);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+        }
+
+        /* ==================== کانتینر اصلی ==================== */
+        .app-main {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 14px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== زیرتب‌ها (Pills) ==================== */
+        .sub-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .sub-pill {
+            flex: 1 1 210px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-sub);
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .sub-pill:hover {
+            border-color: var(--gold);
+        }
+
+        .sub-pill.active {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .sub-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .sub-panel.active {
+            display: block;
+        }
+
+        /* ==================== گریدها و کارت‌ها ==================== */
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 900px) {
+            .lab-grid {
+                grid-template-columns: 1.38fr 1fr;
+                align-items: start;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-size: 0.98rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== بوم SVG تعاملی ==================== */
+        .stage-box {
+            position: relative;
+            width: 100%;
+            background: var(--canvas-bg);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 16px;
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .stage-box svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            touch-action: none;
+        }
+
+        .stage-hint {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--bg-header);
+            border: 1px solid var(--border);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        /* ==================== کنترل‌ها و دکمه‌ها ==================== */
+        .control-group {
+            margin-bottom: 13px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .control-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-sub);
+            margin-bottom: 7px;
+        }
+
+        .val-badge {
+            background: var(--gold-soft);
+            color: var(--gold);
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 0.82rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+            cursor: pointer;
+            height: 7px;
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .pill-btn {
+            flex: 1 1 auto;
+            padding: 9px 11px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--gold);
+        }
+
+        .pill-btn.active {
+            background: var(--gold);
+            color: #0b1120;
+            border-color: var(--gold);
+        }
+
+        .pill-btn.cyan-active {
+            background: var(--cyan);
+            color: #0b1120;
+            border-color: var(--cyan);
+        }
+
+        .pill-btn.emerald-active {
+            background: var(--emerald);
+            color: #0b1120;
+            border-color: var(--emerald);
+        }
+
+        /* کارت‌های آماری */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            margin-top: 8px;
+        }
+
+        .stat-box {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-val {
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: var(--cyan);
+        }
+
+        .stat-box.full {
+            grid-column: 1 / -1;
+            background: var(--gold-soft);
+            border-color: var(--gold);
+        }
+
+        .stat-box.full .stat-val {
+            color: var(--gold);
+            font-size: 1.15rem;
+        }
+
+        .status-banner {
+            margin-top: 11px;
+            padding: 10px 13px;
+            border-radius: 12px;
+            background: var(--indigo-soft);
+            border-right: 4px solid var(--indigo);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        .status-banner.emerald {
+            background: var(--emerald-soft);
+            border-right-color: var(--emerald);
+        }
+
+        /* ==================== تب ۲: ارتباط با سال‌های آینده ==================== */
+        .future-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .future-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .future-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: border-color 0.2s ease;
+        }
+
+        .future-card:hover {
+            border-color: var(--gold);
+        }
+
+        .future-head {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 14px 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-align: right;
+        }
+
+        .future-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--indigo-soft);
+            color: var(--indigo);
+            margin-bottom: 4px;
+        }
+
+        .future-title {
+            font-size: 0.94rem;
+            font-weight: 900;
+        }
+
+        .future-body {
+            display: none;
+            padding: 0 16px 16px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .future-card.open .future-body {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .future-mini-svg {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 12px 0;
+            padding: 6px;
+            text-align: center;
+        }
+
+        .formula-pill {
+            background: var(--gold-soft);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 10px;
+            padding: 8px 12px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* ==================== تب ۳: چالش‌های تیزهوشان ==================== */
+        .challenge-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (min-width: 780px) {
+            .challenge-grid {
+                grid-template-columns: 1fr 1.45fr;
+            }
+        }
+
+        .hint-box {
+            display: none;
+            background: var(--gold-soft);
+            border-right: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            line-height: 1.75;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .hint-box.visible {
+            display: block;
+        }
+
+        .step-item {
+            display: none;
+            background: var(--bg-card-alt);
+            border-right: 4px solid var(--emerald);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            font-size: 0.84rem;
+            line-height: 1.75;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .step-item.visible {
+            display: block;
+        }
+
+        /* ==================== تب ۴: آزمون تیزهوشان ==================== */
+        .quiz-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timer-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .quiz-card {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-q {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .quiz-opts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .quiz-opts {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .quiz-opt {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--gold);
+        }
+
+        .quiz-opt:disabled {
+            cursor: default;
+        }
+
+        .quiz-opt.correct {
+            background: var(--emerald-soft);
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .quiz-opt.wrong {
+            background: var(--rose-soft);
+            border-color: var(--rose);
+            color: var(--rose);
+        }
+
+        .quiz-exp {
+            display: none;
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--cyan-soft);
+            font-size: 0.8rem;
+            line-height: 1.7;
+        }
+
+        .quiz-exp.show {
+            display: block;
+        }
+
+        .quiz-summary {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            border-radius: 16px;
+            background: var(--emerald-soft);
+            border: 2px solid var(--emerald);
+            margin-top: 14px;
+        }
+
+        .quiz-summary.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== هدر و ناوبری ۴ تبه ==================== -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand-wrap">
+                <div class="brand-sub">
+                    <span>🏆</span>
+                    <span>ریاضی هوشمند هشتم • فصل ۳ (مطالب تکمیلی چندضلعی‌ها)</span>
+                </div>
+                <h1 class="brand-title">بخش ویژه تیزهوشان و المپیاد</h1>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleTheme()">
+                    <span id="themeIcon">☀️</span>
+                    <span id="themeText">حالت روشن (تخته)</span>
+                </button>
+                <button class="icon-btn" onclick="toggleFullscreen()">
+                    <span>⛶</span>
+                    <span>تمام‌صفحه</span>
+                </button>
+            </div>
+        </div>
+
+        <nav class="tabs-bar">
+            <button class="tab-btn active" onclick="switchTab(1, this)">🧪 آزمایشگاه پیشرفته</button>
+            <button class="tab-btn" onclick="switchTab(2, this)">🚀 ارتباط با سال‌های آینده</button>
+            <button class="tab-btn" onclick="switchTab(3, this)">🔥 چالش‌های تیزهوشان</button>
+            <button class="tab-btn" onclick="switchTab(4, this)">🏆 آزمون تیزهوشان</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+
+        <!-- ==================== تب ۱: آزمایشگاه پیشرفته ==================== -->
+        <section class="tab-panel active" id="tab-1">
+            <div class="sub-pills">
+                <button class="sub-pill active" onclick="switchSubLab('A', this)">🕸️ الف) قطرها و گراف چندضلعی</button>
+                <button class="sub-pill" onclick="switchSubLab('B', this)">⚡ ب) قانون زیگزاگ (خطوط موازی)</button>
+                <button class="sub-pill" onclick="switchSubLab('C', this)">⭐ ج) ستاره پنج‌پر (مجموع ۱۸۰°)</button>
+            </div>
+
+            <!-- زیرآزمایشگاه A: قطرها و گراف چندضلعی -->
+            <div class="sub-panel active" id="sublab-A">
+                <div class="lab-grid">
+                    <div class="card">
+                        <div class="stage-box">
+                            <div class="stage-hint">👆 روی هر رأس کلیک کنید تا قطرهای خروجی از آن روشن شوند</div>
+                            <svg id="diagSvg" viewBox="0 0 500 370"></svg>
+                        </div>
+                        <div class="status-banner" id="diagInfoBanner">
+                            از هر رأس نمی‌توان به <strong>خودش</strong> و <strong>۲ رأس مجاورش</strong> (نقاط قرمز) قطر رسم کرد؛ پس از هر رأس دقیقاً <strong>n - ۳</strong> قطر خارج می‌شود.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><span>🕸️ شبیه‌ساز قطرهای چندضلعی</span></div>
+
+                        <div class="control-group">
+                            <div class="control-label">
+                                <span>تعداد اضلاع چندضلعی (n):</span>
+                                <span class="val-badge" id="diagNBadge">۶ (شش‌ضلعی)</span>
+                            </div>
+                            <input type="range" id="diagSlider" min="3" max="12" value="6" oninput="onDiagSlider(Number(this.value))">
+                        </div>
+
+                        <div class="control-group">
+                            <button class="pill-btn active" id="btnAllDiags" style="width:100%; padding:11px;" onclick="toggleAllDiags()">
+                                ✨ نمایش تمام قطرها (گراف کامل داخلی)
+                            </button>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-label">تعداد اضلاع (n)</div>
+                                <div class="stat-val" id="dStatN">۶</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">قطرها از یک رأس (n - ۳)</div>
+                                <div class="stat-val" id="dStatOne">۳</div>
+                            </div>
+                            <div class="stat-box full">
+                                <div class="stat-label">تعداد کل قطرها: d = n(n - ۳) ÷ ۲</div>
+                                <div class="stat-val" id="dStatTotal">۶ × ۳ ÷ ۲ = ۹ قطر</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زیرآزمایشگاه B: قانون زیگزاگ -->
+            <div class="sub-panel" id="sublab-B">
+                <div class="lab-grid">
+                    <div class="card">
+                        <div class="stage-box">
+                            <div class="stage-hint">👆 نقاط A, P₁, P₂, B را با انگشت/ماوس بکشید</div>
+                            <svg id="zigSvg" viewBox="0 0 520 360"></svg>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><span>⚡ آزمایشگاه قانون زیگزاگ</span></div>
+                        <p style="font-size:0.83rem; color:var(--text-sub); line-height:1.7; margin-bottom:12px;">
+                            در هر خط شکسته بین دو خط موازی، <strong>مجموع زاویه‌های رو به چپ (آبی)</strong> همیشه دقیقاً برابر <strong>مجموع زاویه‌های رو به راست (نارنجی)</strong> است!
+                        </p>
+
+                        <div class="stats-grid">
+                            <div class="stat-box" style="border-color:var(--cyan); background:var(--cyan-soft);">
+                                <div class="stat-label" style="color:var(--cyan);">رو به چپ (α₁ + α₂)</div>
+                                <div class="stat-val" id="zigLeftVal" style="color:var(--cyan);">۹۵°</div>
+                            </div>
+                            <div class="stat-box" style="border-color:var(--orange); background:var(--orange-soft);">
+                                <div class="stat-label" style="color:var(--orange);">رو به راست (β₁ + β₂)</div>
+                                <div class="stat-val" id="zigRightVal" style="color:var(--orange);">۹۵°</div>
+                            </div>
+                            <div class="stat-box full">
+                                <div class="stat-label">معادله زنده قانون زیگزاگ:</div>
+                                <div class="stat-val" id="zigEqVal">۴۵° + ۵۰° = ۶۰° + ۳۵°</div>
+                            </div>
+                        </div>
+
+                        <div class="control-group" style="margin-top:12px;">
+                            <div class="btn-grid">
+                                <button class="pill-btn emerald-active" id="btnZigAux" onclick="toggleZigAux()">📐 رسم خطوط کمکی موازی</button>
+                                <button class="pill-btn" onclick="resetZigZag()">↺ بازنشانی نقاط</button>
+                            </div>
+                        </div>
+
+                        <div class="status-banner emerald" id="zigProofText">
+                            روی <strong>«رسم خطوط کمکی موازی»</strong> کلیک کنید تا ببینید چگونه زاویه‌های متبادل داخلی این تساوی را اثبات می‌کنند.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زیرآزمایشگاه C: ستاره پنج‌پر -->
+            <div class="sub-panel" id="sublab-C">
+                <div class="lab-grid">
+                    <div class="card">
+                        <div class="stage-box">
+                            <div class="stage-hint">👆 ۵ رأس ستاره (A, B, C, D, E) را بکشید تا ستاره نامنتظم شود</div>
+                            <svg id="starSvg" viewBox="0 0 500 380"></svg>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><span>⭐ آزمایشگاه ستاره پنج‌پر (مجموع ۱۸۰°)</span></div>
+                        <p style="font-size:0.83rem; color:var(--text-sub); line-height:1.7; margin-bottom:10px;">
+                            حتی اگر ستاره پنج‌پر کاملاً <strong>نامنتظم</strong> باشد، مجموع زاویه‌های ۵ نوک آن همیشه ثابت و برابر <strong>۱۸۰ درجه</strong> می‌ماند!
+                        </p>
+
+                        <div class="stats-grid" style="grid-template-columns: repeat(5, 1fr); gap:6px;">
+                            <div class="stat-box" style="padding:7px 4px;"><div class="stat-label">Â</div><div class="stat-val" id="stA" style="font-size:0.9rem;">۳۶°</div></div>
+                            <div class="stat-box" style="padding:7px 4px;"><div class="stat-label">B̂</div><div class="stat-val" id="stB" style="font-size:0.9rem;">۳۶°</div></div>
+                            <div class="stat-box" style="padding:7px 4px;"><div class="stat-label">Ĉ</div><div class="stat-val" id="stC" style="font-size:0.9rem;">۳۶°</div></div>
+                            <div class="stat-box" style="padding:7px 4px;"><div class="stat-label">D̂</div><div class="stat-val" id="stD" style="font-size:0.9rem;">۳۶°</div></div>
+                            <div class="stat-box" style="padding:7px 4px;"><div class="stat-label">Ê</div><div class="stat-val" id="stE" style="font-size:0.9rem;">۳۶°</div></div>
+                            <div class="stat-box full" style="grid-column: 1 / -1;">
+                                <div class="stat-label">مجموع ۵ زاویه نوک ستاره:</div>
+                                <div class="stat-val" id="stSum">Â + B̂ + Ĉ + D̂ + Ê = ۱۸۰°</div>
+                            </div>
+                        </div>
+
+                        <div class="control-group" style="margin-top:12px;">
+                            <div class="btn-grid">
+                                <button class="pill-btn emerald-active" id="btnStarProof" onclick="toggleStarProof()">💡 نمایش اثبات با زاویه خارجی</button>
+                                <button class="pill-btn" onclick="resetStar()">↺ بازگشت به ستاره منتظم</button>
+                            </div>
+                        </div>
+
+                        <div class="status-banner" id="starProofBanner">
+                            دکمه <strong>«نمایش اثبات با زاویه خارجی»</strong> را بزنید تا ببینید چطور هر ۵ زاویه وارد یک مثلث واحد می‌شوند!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== تب ۲: ارتباط با سال‌های آینده و نکات المپیاد ==================== -->
+        <section class="tab-panel" id="tab-2">
+            <div class="future-grid" id="futureGrid"></div>
+        </section>
+
+        <!-- ==================== تب ۳: چالش‌های تیزهوشان و المپیاد ==================== -->
+        <section class="tab-panel" id="tab-3">
+            <div class="challenge-list">
+                <!-- چالش ۱ -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔥 چالش ۱ (قطرها و زوایا — سطح سمپاد)</span>
+                        <div class="btn-grid" style="flex:0 0 auto;">
+                            <button class="pill-btn active" onclick="toggleHint(1)">💡 راهنمایی</button>
+                            <button class="pill-btn cyan-active" onclick="nextChallengeStep(1)">📝 گام بعدی حل</button>
+                            <button class="pill-btn" onclick="allChallengeSteps(1)">نمایش کل حل</button>
+                        </div>
+                    </div>
+                    <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.8;">
+                        در چه چندضلعی محدبی، <strong>تعداد قطرها دقیقاً ۳ برابر تعداد اضلاع</strong> است؟ مجموع زاویه‌های داخلی این چندضلعی چند درجه است؟
+                    </p>
+                    <div class="hint-box" id="ch-hint-1">💡 <strong>راهنمایی:</strong> فرمول کل قطرها یعنی n(n - ۳) ÷ ۲ را مساوی ۳n قرار دهید و معادله را ساده کنید.</div>
+                    <div id="ch-steps-1">
+                        <div class="step-item"><strong>گام ۱:</strong> معادله را می‌نویسیم: <strong>n(n - ۳) ÷ ۲ = ۳n</strong></div>
+                        <div class="step-item"><strong>گام ۲:</strong> چون تعداد اضلاع (n) مخالف صفر است، دو طرف را بر n تقسیم می‌کنیم: <strong>(n - ۳) ÷ ۲ = ۳</strong></div>
+                        <div class="step-item"><strong>گام ۳:</strong> طرفین وسطین می‌کنیم: <strong>n - ۳ = ۶ ⇒ n = ۹</strong> (این شکل یک <strong>نه‌ضلعی</strong> است).</div>
+                        <div class="step-item"><strong>گام ۴ (پاسخ نهایی):</strong> مجموع زوایای داخلی نه‌ضلعی: <strong style="color:var(--emerald);">(۹ - ۲) × ۱۸۰° = ۷ × ۱۸۰° = ۱۲۶۰°</strong>.</div>
+                    </div>
+                </div>
+
+                <!-- چالش ۲ -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔥 چالش ۲ (قانون زیگزاگ پارامتری)</span>
+                        <div class="btn-grid" style="flex:0 0 auto;">
+                            <button class="pill-btn active" onclick="toggleHint(2)">💡 راهنمایی</button>
+                            <button class="pill-btn cyan-active" onclick="nextChallengeStep(2)">📝 گام بعدی حل</button>
+                            <button class="pill-btn" onclick="allChallengeSteps(2)">نمایش کل حل</button>
+                        </div>
+                    </div>
+                    <div class="challenge-grid">
+                        <div class="stage-box" style="padding:8px;">
+                            <svg viewBox="0 0 360 220">
+                                <line x1="25" y1="38" x2="335" y2="38" stroke="var(--line-main)" stroke-width="3"/>
+                                <line x1="25" y1="185" x2="335" y2="185" stroke="var(--line-main)" stroke-width="3"/>
+                                <polyline points="220,38 115,92 250,136 145,185" fill="none" stroke="var(--gold)" stroke-width="3.2" stroke-linejoin="round"/>
+                                <text x="320" y="28" fill="var(--text-muted)" font-size="13" font-weight="900">d₁</text>
+                                <text x="320" y="175" fill="var(--text-muted)" font-size="13" font-weight="900">d₂</text>
+                                <!-- چپ‌ها (آبی) -->
+                                <text x="148" y="56" fill="var(--cyan)" font-size="12" font-weight="900">x + ۲۰°</text>
+                                <text x="180" y="138" fill="var(--cyan)" font-size="12" font-weight="900">۳x + ۲۵°</text>
+                                <!-- راست‌ها (نارنجی) -->
+                                <text x="140" y="96" fill="var(--orange)" font-size="12" font-weight="900">۲x + ۴۵°</text>
+                                <text x="200" y="177" fill="var(--orange)" font-size="12" font-weight="900">۴۰°</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <p style="font-size:0.86rem; color:var(--text-sub); line-height:1.8;">
+                                بین دو خط موازی d₁ و d₂، خط شکسته‌ای رسم شده است که زوایای رو به چپ آن <strong>x + ۲۰°</strong> و <strong>۳x + ۲۵°</strong> و زوایای رو به راست آن <strong>۲x + ۴۵°</strong> و <strong>۴۰°</strong> هستند. مقدار <strong>x</strong> را بیابید.
+                            </p>
+                            <div class="hint-box" id="ch-hint-2">💡 <strong>راهنمایی:</strong> طبق قانون زیگزاگ، مجموع زوایای رو به چپ (آبی) را مساوی مجموع زوایای رو به راست (نارنجی) قرار دهید.</div>
+                            <div id="ch-steps-2">
+                                <div class="step-item"><strong>گام ۱:</strong> مجموع زوایای رو به چپ: <strong>(x + ۲۰) + (۳x + ۲۵) = ۴x + ۴۵</strong></div>
+                                <div class="step-item"><strong>گام ۲:</strong> مجموع زوایای رو به راست: <strong>(۲x + ۴۵) + ۴۰ = ۲x + ۸۵</strong></div>
+                                <div class="step-item"><strong>گام ۳ (حل معادله):</strong> <strong>۴x + ۴۵ = ۲x + ۸۵ ⇒ ۲x = ۴۰</strong></div>
+                                <div class="step-item"><strong>گام ۴ (پاسخ نهایی):</strong> <strong style="color:var(--emerald);">x = ۲۰°</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- چالش ۳ -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔥 چالش ۳ (نیم‌سازهای چهارضلعی — کلاسیک سمپاد)</span>
+                        <div class="btn-grid" style="flex:0 0 auto;">
+                            <button class="pill-btn active" onclick="toggleHint(3)">💡 راهنمایی</button>
+                            <button class="pill-btn cyan-active" onclick="nextChallengeStep(3)">📝 گام بعدی حل</button>
+                            <button class="pill-btn" onclick="allChallengeSteps(3)">نمایش کل حل</button>
+                        </div>
+                    </div>
+                    <div class="challenge-grid">
+                        <div class="stage-box" style="padding:8px;">
+                            <svg viewBox="0 0 360 220">
+                                <polygon points="65,185 295,185 265,45 105,65" fill="var(--indigo-soft)" stroke="var(--line-main)" stroke-width="3"/>
+                                <line x1="65" y1="185" x2="180" y2="128" stroke="var(--gold)" stroke-width="2.6" stroke-dasharray="6 4"/>
+                                <line x1="295" y1="185" x2="180" y2="128" stroke="var(--gold)" stroke-width="2.6" stroke-dasharray="6 4"/>
+                                <circle cx="180" cy="128" r="5" fill="var(--emerald)"/>
+                                <text x="50" y="192" fill="var(--text-main)" font-size="14" font-weight="900">A</text>
+                                <text x="304" y="192" fill="var(--text-main)" font-size="14" font-weight="900">B</text>
+                                <text x="274" y="46" fill="var(--text-main)" font-size="14" font-weight="900">C</text>
+                                <text x="90" y="64" fill="var(--text-main)" font-size="14" font-weight="900">D</text>
+                                <text x="176" y="116" fill="var(--emerald)" font-size="14" font-weight="900">O</text>
+                                <text x="236" y="68" fill="var(--cyan)" font-size="13" font-weight="900">۱۱۰°</text>
+                                <text x="115" y="84" fill="var(--cyan)" font-size="13" font-weight="900">۱۳۰°</text>
+                                <text x="174" y="155" fill="var(--gold)" font-size="15" font-weight="900">؟</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <p style="font-size:0.86rem; color:var(--text-sub); line-height:1.8;">
+                                در چهارضلعی <strong>ABCD</strong>، نیم‌سازهای زاویه‌های <strong>A</strong> و <strong>B</strong> یکدیگر را در نقطه <strong>O</strong> قطع کرده‌اند. اگر <strong>Ĉ = ۱۱۰°</strong> و <strong>D̂ = ۱۳۰°</strong> باشد، اندازه زاویه <strong>AOB</strong> چقدر است؟
+                            </p>
+                            <div class="hint-box" id="ch-hint-3">💡 <strong>راهنمایی:</strong> مجموع زوایای چهارضلعی ۳۶۰° است؛ ابتدا Â + B̂ را پیدا کنید و سپس نصف آن را از ۱۸۰° (مثلث AOB) کم کنید.</div>
+                            <div id="ch-steps-3">
+                                <div class="step-item"><strong>گام ۱:</strong> در چهارضلعی ABCD داریم: <strong>Â + B̂ = ۳۶۰° - (۱۱۰° + ۱۳۰°) = ۱۲۰°</strong></div>
+                                <div class="step-item"><strong>گام ۲:</strong> چون AO و BO نیم‌سازند، در مثلث AOB داریم: <strong>(Â + B̂) ÷ ۲ = ۱۲۰° ÷ ۲ = ۶۰°</strong></div>
+                                <div class="step-item"><strong>گام ۳ (پاسخ نهایی):</strong> <strong style="color:var(--emerald);">∠AOB = ۱۸۰° - ۶۰° = ۱۲۰°</strong></div>
+                                <div class="step-item"><strong>⭐ فرمول طلایی تیزهوشان:</strong> همیشه <strong>∠AOB = (Ĉ + D̂) ÷ ۲</strong> است؛ یعنی (۱۱۰ + ۱۳۰) ÷ ۲ = ۱۲۰°!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- چالش ۴ -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>🔥 چالش ۴ (اثبات المپیادی — بیشترین تعداد زاویه تند)</span>
+                        <div class="btn-grid" style="flex:0 0 auto;">
+                            <button class="pill-btn active" onclick="toggleHint(4)">💡 راهنمایی</button>
+                            <button class="pill-btn cyan-active" onclick="nextChallengeStep(4)">📝 گام بعدی حل</button>
+                            <button class="pill-btn" onclick="allChallengeSteps(4)">نمایش کل حل</button>
+                        </div>
+                    </div>
+                    <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.8;">
+                        ثابت کنید <strong>هیچ چندضلعی محدبی</strong> (حتی یک ۱۰۰ضلعی!) نمی‌تواند <strong>۴ زاویه تند (کمتر از ۹۰°)</strong> داشته باشد.
+                    </p>
+                    <div class="hint-box" id="ch-hint-4">💡 <strong>راهنمایی:</strong> از <strong>برهان خلف</strong> و مجموع زاویه‌های خارجی (۳۶۰°) استفاده کنید. اگر زاویه داخلی کمتر از ۹۰° باشد، زاویه خارجی مجاورش چطور است؟</div>
+                    <div id="ch-steps-4">
+                        <div class="step-item"><strong>گام ۱ (فرض خلف):</strong> فرض کنیم یک چندضلعی محدب حداقل <strong>۴ زاویه داخلی تند</strong> (کمتر از ۹۰°) داشته باشد.</div>
+                        <div class="step-item"><strong>گام ۲:</strong> چون هر زاویه داخلی و خارجی مجاور هم مکمل‌اند (مجموع ۱۸۰°)، پس زاویه خارجی مجاور هر زاویه تند، حتماً <strong>بزرگ‌تر از ۹۰°</strong> (باز) است.</div>
+                        <div class="step-item"><strong>گام ۳ (تناقض):</strong> در این صورت مجموع فقط همین ۴ زاویه خارجی از <strong>۴ × ۹۰° = ۳۶۰°</strong> بیشتر می‌شود! این با قانون ثابت <strong>مجموع کل زوایای خارجی = ۳۶۰°</strong> در تناقض است.</div>
+                        <div class="step-item"><strong>نتیجه:</strong> <strong style="color:var(--emerald);">پس هر چندضلعی محدب حداکثر ۳ زاویه تند می‌تواند داشته باشد.</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== تب ۴: آزمون تیزهوشان ==================== -->
+        <section class="tab-panel" id="tab-4">
+            <div class="card">
+                <div class="quiz-top-bar">
+                    <span style="font-weight:900; font-size:0.95rem;">🏆 آزمون تیزهوشان (۶ سوال سطح بالا)</span>
+                    <div class="timer-box">
+                        <span>⏱️</span>
+                        <span id="timerDisplay">۰۰:۰۰</span>
+                        <button class="pill-btn" style="padding:4px 9px; font-size:0.72rem;" id="btnTimerToggle" onclick="toggleTimer()">شروع</button>
+                    </div>
+                    <span class="val-badge" id="quizScoreBadge">نمره: ۰ از ۲۰</span>
+                </div>
+
+                <div id="quizContainer"></div>
+
+                <div class="quiz-summary" id="quizSummary">
+                    <h2 id="quizFinalTitle" style="font-size:1.3rem; font-weight:900; margin-bottom:6px;"></h2>
+                    <p id="quizFinalMsg" style="font-size:0.95rem; font-weight:800; margin-bottom:14px;"></p>
+                    <button class="pill-btn active" style="padding:10px 22px;" onclick="renderQuiz()">🔄 شروع مجدد آزمون</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* ==================== توابع کمکی تبدیل ارقام فارسی ==================== */
+        const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        function toFa(v) { return String(v).replace(/\d/g, d => FA_DIGITS[d]); }
+
+        const POLY_NAMES = {
+            3: 'مثلث', 4: 'چهارضلعی', 5: 'پنج‌ضلعی', 6: 'شش‌ضلعی',
+            7: 'هفت‌ضلعی', 8: 'هشت‌ضلعی', 9: 'نه‌ضلعی', 10: 'ده‌ضلعی',
+            11: 'یازده‌ضلعی', 12: 'دوازده‌ضلعی'
+        };
+
+        /* ==================== تم، تمام‌صفحه و تب‌ها ==================== */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+            document.getElementById('themeText').textContent = isDark ? 'حالت تیره (مطالعه)' : 'حالت روشن (تخته)';
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen().catch(() => {});
+        }
+
+        function switchTab(n, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${n}`).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function switchSubLab(key, btn) {
+            ['A', 'B', 'C'].forEach(k => document.getElementById(`sublab-${k}`).classList.remove('active'));
+            btn.parentElement.querySelectorAll('.sub-pill').forEach(b => b.classList.remove('active'));
+            document.getElementById(`sublab-${key}`).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        /* ==================== زیرآزمایشگاه A: قطرها و گراف چندضلعی ==================== */
+        let diagN = 6;
+        let diagSelectedV = 0;
+        let showAllDiags = false;
+
+        function onDiagSlider(n) {
+            diagN = n;
+            if (diagSelectedV >= n) diagSelectedV = 0;
+            drawDiagLab();
+        }
+
+        function toggleAllDiags() {
+            showAllDiags = !showAllDiags;
+            const btn = document.getElementById('btnAllDiags');
+            btn.classList.toggle('active', showAllDiags);
+            btn.textContent = showAllDiags ? '👁️ نمایش فقط قطرهای یک رأس' : '✨ نمایش تمام قطرها (گراف کامل داخلی)';
+            drawDiagLab();
+        }
+
+        function selectDiagVertex(idx) {
+            diagSelectedV = idx;
+            drawDiagLab();
+        }
+
+        function drawDiagLab() {
+            const n = diagN;
+            const cx = 250, cy = 185, r = 138;
+            const verts = [];
+            for (let i = 0; i < n; i++) {
+                const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+                verts.push({ x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) });
+            }
+
+            let html = '';
+            // تمام قطرها (در صورت فعال بودن)
+            if (showAllDiags) {
+                for (let i = 0; i < n; i++) {
+                    for (let j = i + 2; j < n; j++) {
+                        if (i === 0 && j === n - 1) continue;
+                        html += `<line x1="${verts[i].x.toFixed(1)}" y1="${verts[i].y.toFixed(1)}" x2="${verts[j].x.toFixed(1)}" y2="${verts[j].y.toFixed(1)}" stroke="var(--indigo)" stroke-width="1.6" opacity="0.55"/>`;
+                    }
+                }
+            }
+
+            // قطرهای خروجی از رأس انتخاب‌شده (طلایی)
+            const prevV = (diagSelectedV - 1 + n) % n;
+            const nextV = (diagSelectedV + 1) % n;
+            for (let j = 0; j < n; j++) {
+                if (j === diagSelectedV || j === prevV || j === nextV) continue;
+                html += `<line x1="${verts[diagSelectedV].x.toFixed(1)}" y1="${verts[diagSelectedV].y.toFixed(1)}" x2="${verts[j].x.toFixed(1)}" y2="${verts[j].y.toFixed(1)}" stroke="var(--gold)" stroke-width="2.8" stroke-linecap="round"/>`;
+            }
+
+            // محیط چندضلعی
+            const ptsStr = verts.map(v => `${v.x.toFixed(1)},${v.y.toFixed(1)}`).join(' ');
+            html += `<polygon points="${ptsStr}" fill="var(--cyan-soft)" stroke="var(--cyan)" stroke-width="3.2" stroke-linejoin="round" fill-opacity="0.35"/>`;
+
+            // رئوس قابل کلیک
+            verts.forEach((v, i) => {
+                const isSel = i === diagSelectedV;
+                const isNeighbor = (i === prevV || i === nextV);
+                const fill = isSel ? 'var(--gold)' : (isNeighbor ? 'var(--rose)' : 'var(--cyan)');
+                const rad = isSel ? 12 : 9.5;
+                html += `
+                    <g style="cursor:pointer;" onclick="selectDiagVertex(${i})">
+                        <circle cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="${rad}" fill="${fill}" stroke="#ffffff" stroke-width="2.2"/>
+                        <text x="${v.x.toFixed(1)}" y="${(v.y + 4).toFixed(1)}" text-anchor="middle" fill="#0b1120" font-size="10.5" font-weight="900">${toFa(i + 1)}</text>
+                    </g>
+                `;
+            });
+
+            document.getElementById('diagSvg').innerHTML = html;
+
+            const oneV = n - 3;
+            const total = (n * oneV) / 2;
+            document.getElementById('diagNBadge').textContent = `${toFa(n)} (${POLY_NAMES[n]})`;
+            document.getElementById('dStatN').textContent = toFa(n);
+            document.getElementById('dStatOne').textContent = toFa(oneV);
+            document.getElementById('dStatTotal').textContent = `${toFa(n)} × ${toFa(oneV)} ÷ ۲ = ${toFa(total)} قطر`;
+        }
+
+        /* ==================== زیرآزمایشگاه B: قانون زیگزاگ ==================== */
+        let zigPts = {
+            A: { x: 310, y: 60 },
+            P1: { x: 165, y: 145 },
+            P2: { x: 355, y: 225 },
+            B: { x: 210, y: 300 }
+        };
+        let zigAux = false;
+
+        function resetZigZag() {
+            zigPts = {
+                A: { x: 310, y: 60 },
+                P1: { x: 165, y: 145 },
+                P2: { x: 355, y: 225 },
+                B: { x: 210, y: 300 }
+            };
+            drawZigLab();
+        }
+
+        function toggleZigAux() {
+            zigAux = !zigAux;
+            document.getElementById('btnZigAux').classList.toggle('emerald-active', zigAux);
+            drawZigLab();
+        }
+
+        function drawZigLab() {
+            const { A, P1, P2, B } = zigPts;
+
+            // محاسبه دقیق زوایا با بردارها
+            const ang1 = Math.atan2(P1.y - A.y, A.x - P1.x) * 180 / Math.PI;          // α1 (چپ در A)
+            const angMid = Math.atan2(P2.y - P1.y, P2.x - P1.x) * 180 / Math.PI;     // شیب میانی P1->P2
+            const ang3 = Math.atan2(B.y - P2.y, P2.x - B.x) * 180 / Math.PI;         // β2 (راست در B)
+
+            const alpha1 = Math.round(ang1);
+            const theta2 = Math.round(angMid);
+            const beta2 = Math.round(ang3);
+            const beta1 = alpha1 + theta2;  // زاویه راست در P1
+            const alpha2 = theta2 + beta2;  // زاویه چپ در P2
+
+            const sumL = alpha1 + alpha2;
+            const sumR = beta1 + beta2;
+
+            let auxHtml = '';
+            if (zigAux) {
+                auxHtml = `
+                    <line x1="35" y1="${P1.y}" x2="485" y2="${P1.y}" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="7 5"/>
+                    <line x1="35" y1="${P2.y}" x2="485" y2="${P2.y}" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="7 5"/>
+                    <text x="470" y="${P1.y - 6}" fill="var(--emerald)" font-size="11" font-weight="800">کمکی ۱</text>
+                    <text x="470" y="${P2.y - 6}" fill="var(--emerald)" font-size="11" font-weight="800">کمکی ۲</text>
+                `;
+            }
+
+            const html = `
+                <!-- خطوط موازی اصلی d1 و d2 -->
+                <line x1="35" y1="60" x2="485" y2="60" stroke="var(--line-main)" stroke-width="3.2"/>
+                <line x1="35" y1="300" x2="485" y2="300" stroke="var(--line-main)" stroke-width="3.2"/>
+                <text x="470" y="50" fill="var(--text-muted)" font-size="13" font-weight="900">d₁</text>
+                <text x="470" y="290" fill="var(--text-muted)" font-size="13" font-weight="900">d₂</text>
+                ${auxHtml}
+
+                <!-- مسیر زیگزاگ -->
+                <polyline points="${A.x},${A.y} ${P1.x},${P1.y} ${P2.x},${P2.y} ${B.x},${B.y}" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linejoin="round"/>
+
+                <!-- برچسب زوایای چپ (آبی) -->
+                <text x="${A.x - 42}" y="${A.y + 22}" fill="var(--cyan)" font-size="14" font-weight="900">α₁=${toFa(alpha1)}°</text>
+                <text x="${P2.x - 62}" y="${P2.y + 5}" fill="var(--cyan)" font-size="14" font-weight="900">α₂=${toFa(alpha2)}°</text>
+
+                <!-- برچسب زوایای راست (نارنجی) -->
+                <text x="${P1.x + 26}" y="${P1.y + 5}" fill="var(--orange)" font-size="14" font-weight="900">β₁=${toFa(beta1)}°</text>
+                <text x="${B.x + 28}" y="${B.y - 12}" fill="var(--orange)" font-size="14" font-weight="900">β₂=${toFa(beta2)}°</text>
+
+                <!-- نقاط قابل کشیدن -->
+                ${Object.entries(zigPts).map(([k, p]) => `
+                    <g data-zig="${k}" style="cursor:grab;">
+                        <circle cx="${p.x}" cy="${p.y}" r="16" fill="rgba(250,204,21,0.18)"/>
+                        <circle cx="${p.x}" cy="${p.y}" r="9" fill="var(--gold)" stroke="#0b1120" stroke-width="2.2"/>
+                        <text x="${p.x}" y="${p.y - 14}" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="900">${k}</text>
+                    </g>
+                `).join('')}
+            `;
+
+            document.getElementById('zigSvg').innerHTML = html;
+            document.getElementById('zigLeftVal').textContent = toFa(sumL) + '°';
+            document.getElementById('zigRightVal').textContent = toFa(sumR) + '°';
+            document.getElementById('zigEqVal').textContent = `${toFa(alpha1)}° + ${toFa(alpha2)}° = ${toFa(beta1)}° + ${toFa(beta2)}°`;
+        }
+
+        // Pointer Events برای زیگزاگ
+        (function bindZigDrag() {
+            const svg = document.getElementById('zigSvg');
+            let activeKey = null;
+            function toSvg(e) {
+                const r = svg.getBoundingClientRect();
+                return { x: ((e.clientX - r.left) / r.width) * 520, y: ((e.clientY - r.top) / r.height) * 360 };
+            }
+            svg.addEventListener('pointerdown', e => {
+                const g = e.target.closest('[data-zig]');
+                if (!g) return;
+                activeKey = g.getAttribute('data-zig');
+                svg.setPointerCapture(e.pointerId);
+            });
+            svg.addEventListener('pointermove', e => {
+                if (!activeKey) return;
+                const pt = toSvg(e);
+                if (activeKey === 'A') {
+                    zigPts.A.x = Math.max(zigPts.P1.x + 40, Math.min(460, pt.x));
+                } else if (activeKey === 'B') {
+                    zigPts.B.x = Math.max(60, Math.min(zigPts.P2.x - 40, pt.x));
+                } else if (activeKey === 'P1') {
+                    zigPts.P1.x = Math.max(60, Math.min(Math.min(zigPts.A.x, zigPts.P2.x) - 40, pt.x));
+                    zigPts.P1.y = Math.max(100, Math.min(zigPts.P2.y - 45, pt.y));
+                } else if (activeKey === 'P2') {
+                    zigPts.P2.x = Math.max(Math.max(zigPts.P1.x, zigPts.B.x) + 40, Math.min(460, pt.x));
+                    zigPts.P2.y = Math.max(zigPts.P1.y + 45, Math.min(260, pt.y));
+                }
+                drawZigLab();
+            });
+            svg.addEventListener('pointerup', () => { activeKey = null; });
+            svg.addEventListener('pointercancel', () => { activeKey = null; });
+        })();
+
+        /* ==================== زیرآزمایشگاه C: ستاره پنج‌پر (مجموع ۱۸۰°) ==================== */
+        let starVerts = [];
+        let starBase = [];
+        let showStarProof = false;
+
+        function resetStar() {
+            const cx = 250, cy = 195, r = 148;
+            starVerts = [];
+            starBase = [];
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            for (let i = 0; i < 5; i++) {
+                const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+                const p = { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang), label: labels[i] };
+                starVerts.push({ ...p });
+                starBase.push({ ...p });
+            }
+            drawStarLab();
+        }
+
+        function toggleStarProof() {
+            showStarProof = !showStarProof;
+            document.getElementById('btnStarProof').classList.toggle('emerald-active', showStarProof);
+            document.getElementById('starProofBanner').innerHTML = showStarProof
+                ? '✅ در مثلث سبز <strong>EPQ</strong>: زاویه P برابر زاویه خارجی مثلث BPD یعنی <strong>B̂ + D̂</strong> است، و زاویه Q برابر زاویه خارجی مثلث AQC یعنی <strong>Â + Ĉ</strong> است؛ پس مجموع هر ۵ زاویه برابر <strong>۱۸۰°</strong> می‌شود!'
+                : 'دکمه <strong>«نمایش اثبات با زاویه خارجی»</strong> را بزنید تا ببینید چطور هر ۵ زاویه وارد یک مثلث واحد می‌شوند!';
+            drawStarLab();
+        }
+
+        function lineLineIntersect(p1, p2, p3, p4) {
+            const a1 = p2.y - p1.y, b1 = p1.x - p2.x, c1 = a1 * p1.x + b1 * p1.y;
+            const a2 = p4.y - p3.y, b2 = p3.x - p4.x, c2 = a2 * p3.x + b2 * p3.y;
+            const det = a1 * b2 - a2 * b1;
+            if (Math.abs(det) < 1e-6) return { x: 250, y: 195 };
+            return { x: (b2 * c1 - b1 * c2) / det, y: (a1 * c2 - a2 * c1) / det };
+        }
+
+        function tipAngleDeg(v, p1, p2) {
+            const u1 = { x: p1.x - v.x, y: p1.y - v.y };
+            const u2 = { x: p2.x - v.x, y: p2.y - v.y };
+            const m = Math.hypot(u1.x, u1.y) * Math.hypot(u2.x, u2.y);
+            if (m < 1e-6) return 0;
+            const c = Math.max(-1, Math.min(1, (u1.x * u2.x + u1.y * u2.y) / m));
+            return Math.acos(c) * 180 / Math.PI;
+        }
+
+        function drawStarLab() {
+            const [A, B, C, D, E] = starVerts;
+            // یال‌های ستاره: A-C, C-E, E-B, B-D, D-A
+            const angA = tipAngleDeg(A, C, D);
+            const angB = tipAngleDeg(B, D, E);
+            const angC = tipAngleDeg(C, E, A);
+            const angD = tipAngleDeg(D, A, B);
+            const angE = tipAngleDeg(E, B, C);
+
+            let proofHtml = '';
+            if (showStarProof) {
+                // تقاطع‌های کلیدی برای مثلث EPQ:
+                // P = EB ∩ AD و Q = EC ∩ AD
+                const P = lineLineIntersect(E, B, A, D);
+                const Q = lineLineIntersect(E, C, A, D);
+                proofHtml = `
+                    <polygon points="${E.x.toFixed(1)},${E.y.toFixed(1)} ${P.x.toFixed(1)},${P.y.toFixed(1)} ${Q.x.toFixed(1)},${Q.y.toFixed(1)}"
+                             fill="rgba(52, 211, 153, 0.38)" stroke="var(--emerald)" stroke-width="3"/>
+                    <circle cx="${P.x.toFixed(1)}" cy="${P.y.toFixed(1)}" r="5" fill="var(--orange)"/>
+                    <circle cx="${Q.x.toFixed(1)}" cy="${Q.y.toFixed(1)}" r="5" fill="var(--cyan)"/>
+                    <text x="${(P.x + 14).toFixed(1)}" y="${(P.y - 8).toFixed(1)}" fill="var(--orange)" font-size="11.5" font-weight="900">B̂+D̂</text>
+                    <text x="${(Q.x - 36).toFixed(1)}" y="${(Q.y - 8).toFixed(1)}" fill="var(--cyan)" font-size="11.5" font-weight="900">Â+Ĉ</text>
+                `;
+            }
+
+            const html = `
+                <polygon points="${A.x.toFixed(1)},${A.y.toFixed(1)} ${C.x.toFixed(1)},${C.y.toFixed(1)} ${E.x.toFixed(1)},${E.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)} ${D.x.toFixed(1)},${D.y.toFixed(1)}"
+                         fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round" fill-rule="nonzero"/>
+                ${proofHtml}
+                ${starVerts.map((v, i) => `
+                    <g data-star="${i}" style="cursor:grab;">
+                        <circle cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="15" fill="rgba(56,189,248,0.2)"/>
+                        <circle cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="9.5" fill="var(--cyan)" stroke="#fff" stroke-width="2.2"/>
+                        <text x="${v.x.toFixed(1)}" y="${(v.y + 3.5).toFixed(1)}" text-anchor="middle" fill="#0b1120" font-size="10.5" font-weight="900">${v.label}</text>
+                    </g>
+                `).join('')}
+            `;
+            document.getElementById('starSvg').innerHTML = html;
+
+            document.getElementById('stA').textContent = toFa(angA.toFixed(1)) + '°';
+            document.getElementById('stB').textContent = toFa(angB.toFixed(1)) + '°';
+            document.getElementById('stC').textContent = toFa(angC.toFixed(1)) + '°';
+            document.getElementById('stD').textContent = toFa(angD.toFixed(1)) + '°';
+            document.getElementById('stE').textContent = toFa(angE.toFixed(1)) + '°';
+            document.getElementById('stSum').textContent = `Â + B̂ + Ĉ + D̂ + Ê = ${toFa(Math.round(angA + angB + angC + angD + angE))}°`;
+        }
+
+        // Pointer Events برای ستاره پنج‌پر (با محدودیت امن اطراف موقعیت پایه)
+        (function bindStarDrag() {
+            const svg = document.getElementById('starSvg');
+            let dragIdx = -1;
+            function toSvg(e) {
+                const r = svg.getBoundingClientRect();
+                return { x: ((e.clientX - r.left) / r.width) * 500, y: ((e.clientY - r.top) / r.height) * 380 };
+            }
+            svg.addEventListener('pointerdown', e => {
+                const g = e.target.closest('[data-star]');
+                if (!g) return;
+                dragIdx = Number(g.getAttribute('data-star'));
+                svg.setPointerCapture(e.pointerId);
+            });
+            svg.addEventListener('pointermove', e => {
+                if (dragIdx === -1) return;
+                const pt = toSvg(e);
+                const base = starBase[dragIdx];
+                const dx = pt.x - base.x, dy = pt.y - base.y;
+                const maxR = 42;
+                const d = Math.hypot(dx, dy);
+                if (d > maxR) {
+                    starVerts[dragIdx].x = base.x + (dx / d) * maxR;
+                    starVerts[dragIdx].y = base.y + (dy / d) * maxR;
+                } else {
+                    starVerts[dragIdx].x = pt.x;
+                    starVerts[dragIdx].y = pt.y;
+                }
+                drawStarLab();
+            });
+            svg.addEventListener('pointerup', () => { dragIdx = -1; });
+            svg.addEventListener('pointercancel', () => { dragIdx = -1; });
+        })();
+
+        /* ==================== تب ۲: ۶ کارت ارتباط با سال‌های آینده ==================== */
+        const FUTURE_CARDS = [
+            {
+                badge: 'المپیاد و ریاضی دوازدهم',
+                title: '۱. تعداد قطرها و گراف کامل (مسئله دست دادن)',
+                desc: 'اگر n نفر در یک جمع با هم دست بدهند، تعداد کل دست‌دادن‌ها برابر n(n-1)÷2 است. در یک n-ضلعی، اگر اضلاع (n تا) را از این عدد کم کنیم، دقیقاً تعداد قطرها به دست می‌آید!',
+                formula: 'd = n(n - ۳) ÷ ۲',
+                svg: `<svg viewBox="0 0 200 95" style="max-height:95px;"><polygon points="100,12 155,35 138,85 62,85 45,35" fill="none" stroke="var(--cyan)" stroke-width="2.5"/><line x1="100" y1="12" x2="138" y2="85" stroke="var(--gold)" stroke-width="1.8"/><line x1="100" y1="12" x2="62" y2="85" stroke="var(--gold)" stroke-width="1.8"/><line x1="155" y1="35" x2="62" y2="85" stroke="var(--gold)" stroke-width="1.8"/><line x1="155" y1="35" x2="45" y2="35" stroke="var(--gold)" stroke-width="1.8"/><line x1="45" y1="35" x2="138" y2="85" stroke="var(--gold)" stroke-width="1.8"/></svg>`
+            },
+            {
+                badge: 'تیزهوشان و هنر هندسی',
+                title: '۲. شرط کاشی‌کاری صفحه با چندضلعی‌های منتظم',
+                desc: 'برای پوشاندن صفحه بدون فضای خالی، مجموع زاویه‌های چندضلعی‌هایی که دور یک رأس جمع می‌شوند باید دقیقاً ۳۶۰° باشد. تنها مثلث متساوی‌الاضلاع (۶۰°)، مربع (۹۰°) و شش‌ضلعی منتظم (۱۲۰°) به تنهایی صفحه را کاشی‌کاری می‌کنند.',
+                formula: 'مجموع زوایای دور هر رأس = ۳۶۰°',
+                svg: `<svg viewBox="0 0 200 95" style="max-height:95px;"><polygon points="100,48 128,32 128,64" fill="var(--cyan-soft)" stroke="var(--cyan)" stroke-width="2"/><polygon points="100,48 128,64 100,80" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/><polygon points="100,48 100,80 72,64" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="2"/><polygon points="100,48 72,64 72,32" fill="var(--cyan-soft)" stroke="var(--cyan)" stroke-width="2"/><polygon points="100,48 72,32 100,16" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/><polygon points="100,48 100,16 128,32" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="2"/><circle cx="100" cy="48" r="4" fill="#fff"/></svg>`
+            },
+            {
+                badge: 'ریاضی نهم',
+                title: '۳. قضیه تالس و تشابه مثلث‌ها',
+                desc: 'در درس ۲ با خطوط موازی آشنا شدیم. در پایه نهم می‌خوانید اگر خطی موازی یک ضلع مثلث رسم شود، دو ضلع دیگر را به یک نسبت تقسیم می‌کند و مثلث جدید با مثلث اصلی متشابه است.',
+                formula: 'AD / DB = AE / EC',
+                svg: `<svg viewBox="0 0 200 95" style="max-height:95px;"><polygon points="100,10 40,85 160,85" fill="none" stroke="var(--cyan)" stroke-width="2.5"/><line x1="68" y1="50" x2="132" y2="50" stroke="var(--gold)" stroke-width="2.8"/><text x="96" y="45" fill="var(--gold)" font-size="11" font-weight="900">DE ∥ BC</text></svg>`
+            },
+            {
+                badge: 'هندسه دهم',
+                title: '۴. خط میانه ذوزنقه (میانگین قاعده‌ها)',
+                desc: 'پاره‌خطی که وسط دو ساق یک ذوزنقه را به هم وصل می‌کند، «خط میانه» نام دارد. این خط با هر دو قاعده موازی است و طول آن دقیقاً برابر میانگین طول دو قاعده است.',
+                formula: 'm = (a + b) ÷ ۲',
+                svg: `<svg viewBox="0 0 200 95" style="max-height:95px;"><polygon points="70,18 130,18 165,80 35,80" fill="none" stroke="var(--cyan)" stroke-width="2.5"/><line x1="52.5" y1="49" x2="147.5" y2="49" stroke="var(--emerald)" stroke-width="2.8" stroke-dasharray="5 3"/><text x="100" y="14" text-anchor="middle" fill="var(--text-sub)" font-size="11" font-weight="800">a</text><text x="100" y="45" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="900">m</text><text x="100" y="92" text-anchor="middle" fill="var(--text-sub)" font-size="11" font-weight="800">b</text></svg>`
+            },
+            {
+                badge: 'هندسه دهم',
+                title: '۵. چهارضلعی محاطی در دایره',
+                desc: 'چهارضلعی‌ای که هر ۴ رأس آن روی یک دایره قرار می‌گیرند، «محاطی» نامیده می‌شود. شرط لازم و کافی برای محاطی بودن یک چهارضلعی این است که زوایای روبه‌روی آن مکمل باشند (مثل مربع، مستطیل و ذوزنقه متساوی‌الساقین).',
+                formula: 'Â + Ĉ = B̂ + D̂ = ۱۸۰°',
+                svg: `<svg viewBox="0 0 200 95" style="max-height:95px;"><circle cx="100" cy="48" r="39" fill="none" stroke="var(--indigo)" stroke-width="2" stroke-dasharray="4 3"/><polygon points="75,18 136,33 122,80 65,64" fill="var(--cyan-soft)" stroke="var(--cyan)" stroke-width="2.2"/></svg>`
+            },
+            {
+                badge: 'نکته طلایی المپیاد',
+                title: '۶. بیشترین تعداد زاویه تند در چندضلعی محدب',
+                desc: 'هر زاویه داخلی تند (< ۹۰°) یک زاویه خارجی باز (> ۹۰°) می‌سازد. از آنجا که مجموع تمام زاویه‌های خارجی برابر ۳۶۰° است، حداکثر ۳ زاویه خارجی می‌توانند بزرگ‌تر از ۹۰° باشند.',
+                formula: 'حداکثر زاویه تند = ۳ زاویه',
+                svg: `<svg viewBox="0 0 200 95" style="max-height:95px;"><polygon points="100,14 152,82 48,82" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2.5"/><text x="100" y="60" text-anchor="middle" fill="var(--gold)" font-size="12" font-weight="900">حداکثر ۳ زاویه تند</text></svg>`
+            }
+        ];
+
+        function renderFutureCards() {
+            document.getElementById('futureGrid').innerHTML = FUTURE_CARDS.map((c, i) => `
+                <div class="future-card ${i < 2 ? 'open' : ''}" id="fcard-${i}">
+                    <button class="future-head" onclick="document.getElementById('fcard-${i}').classList.toggle('open')">
+                        <div>
+                            <span class="future-badge">${c.badge}</span>
+                            <div class="future-title">${c.title}</div>
+                        </div>
+                        <span style="color:var(--gold); font-weight:900;">▼</span>
+                    </button>
+                    <div class="future-body">
+                        <div class="future-mini-svg">${c.svg}</div>
+                        <p style="font-size:0.83rem; color:var(--text-sub); line-height:1.75;">${c.desc}</p>
+                        <div class="formula-pill">${c.formula}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==================== تب ۳: چالش‌های تیزهوشان ==================== */
+        function toggleHint(n) {
+            document.getElementById(`ch-hint-${n}`).classList.toggle('visible');
+        }
+        function nextChallengeStep(n) {
+            const steps = document.querySelectorAll(`#ch-steps-${n} .step-item`);
+            for (const s of steps) {
+                if (!s.classList.contains('visible')) { s.classList.add('visible'); break; }
+            }
+        }
+        function allChallengeSteps(n) {
+            document.querySelectorAll(`#ch-steps-${n} .step-item`).forEach(s => s.classList.add('visible'));
+        }
+
+        /* ==================== تب ۴: آزمون ۶ سوالی تیزهوشان + کرنومتر ==================== */
+        const OLY_QUIZ = [
+            {
+                q: '۱. کدام جفت از چندضلعی‌های منتظم زیر می‌توانند بدون فضای خالی و هم‌پوشانی در کنار هم دور یک رأس، صفحه را کاشی‌کاری کنند؟',
+                opts: ['پنج‌ضلعی منتظم و مربع', 'هشت‌ضلعی منتظم و مربع', 'هفت‌ضلعی منتظم و مثلث متساوی‌الاضلاع', 'ده‌ضلعی منتظم و مربع'],
+                ans: 1,
+                exp: 'هر زاویه هشت‌ضلعی منتظم ۱۳۵° و مربع ۹۰° است: ۱۳۵° + ۱۳۵° + ۹۰° = ۳۶۰° (دقیقاً یک دور کامل!).'
+            },
+            {
+                q: '۲. نسبت تعداد قطرهای یک n-ضلعی محدب به تعداد اضلاع آن برابر ۵/۲ است. اگر این چندضلعی منتظم باشد، هر زاویه خارجی آن چند درجه است؟',
+                opts: ['۴۰°', '۴۵°', '۶۰°', '۳۶°'],
+                ans: 1,
+                exp: 'نسبت قطرها به اضلاع برابر (n - ۳) ÷ ۲ است. پس (n - ۳) ÷ ۲ = ۵/۲ ⇒ n - ۳ = ۵ ⇒ n = ۸. هر زاویه خارجی = ۳۶۰° ÷ ۸ = ۴۵°.'
+            },
+            {
+                q: '۳. در پنج‌ضلعی منتظم ABCDE، قطر AC را رسم می‌کنیم. اندازه زاویه ACB چند درجه است؟',
+                opts: ['۳۶°', '۵۴°', '۷۲°', '۱۰۸°'],
+                ans: 0,
+                exp: 'در مثلث متساوی‌الساقین ABC، زاویه رأس B برابر ۱۰۸° است (زاویه داخلی پنج‌ضلعی منتظم)؛ پس دو زاویه پایه برابر (۱۸۰° - ۱۰۸°) ÷ ۲ = ۳۶° هستند.'
+            },
+            {
+                q: '۴. در لوزی ABCD، طول قطر کوچک برابر با طول ضلع لوزی است. اندازه زاویه باز (منفرجه) این لوزی چند درجه است؟',
+                opts: ['۱۰۰°', '۱۱۰°', '۱۲۰°', '۱۳۵°'],
+                ans: 2,
+                exp: 'قطر کوچک، لوزی را به دو مثلث متساوی‌الاضلاع تقسیم می‌کند! پس زاویه تند لوزی ۶۰° و زاویه باز مجاور آن ۱۸۰° - ۶۰° = ۱۲۰° است.'
+            },
+            {
+                q: '۵. یک ۶ضلعی محدب را به یک ۱۰ضلعی محدب تبدیل می‌کنیم. تعداد قطرهای آن چقدر افزایش می‌یابد؟',
+                opts: ['۲۰ تا', '۲۴ تا', '۲۶ تا', '۲۸ تا'],
+                ans: 2,
+                exp: 'تعداد قطرهای ۶ضلعی = ۶×۳÷۲ = ۹ و تعداد قطرهای ۱۰ضلعی = ۱۰×۷÷۲ = ۳۵. پس افزایش برابر ۳۵ - ۹ = ۲۶ قطر است.'
+            },
+            {
+                q: '۶. حداکثر تعداد زاویه‌های تند (کمتر از ۹۰°) در یک ۲۰ضلعی محدب چند تا می‌تواند باشد؟',
+                opts: ['۳ زاویه', '۴ زاویه', '۱۰ زاویه', '۱۷ زاویه'],
+                ans: 0,
+                exp: 'در هر چندضلعی محدب (مستقل از تعداد اضلاع)، حداکثر ۳ زاویه داخلی می‌تواند کمتر از ۹۰° باشد؛ وگرنه مجموع زوایای خارجی از ۳۶۰° بیشتر می‌شود.'
+            }
+        ];
+
+        let qAnswered = 0, qCorrect = 0;
+        let timerSec = 0, timerInt = null;
+
+        function toggleTimer() {
+            const btn = document.getElementById('btnTimerToggle');
+            if (timerInt) {
+                clearInterval(timerInt);
+                timerInt = null;
+                btn.textContent = 'ادامه';
+            } else {
+                timerInt = setInterval(() => {
+                    timerSec++;
+                    const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+                    const s = String(timerSec % 60).padStart(2, '0');
+                    document.getElementById('timerDisplay').textContent = `${toFa(m)}:${toFa(s)}`;
+                }, 1000);
+                btn.textContent = 'توقف';
+            }
+        }
+
+        function renderQuiz() {
+            qAnswered = 0; qCorrect = 0;
+            if (timerInt) { clearInterval(timerInt); timerInt = null; }
+            timerSec = 0;
+            document.getElementById('timerDisplay').textContent = '۰۰:۰۰';
+            document.getElementById('btnTimerToggle').textContent = 'شروع';
+            document.getElementById('quizScoreBadge').textContent = 'نمره: ۰ از ۲۰';
+            document.getElementById('quizSummary').classList.remove('show');
+
+            document.getElementById('quizContainer').innerHTML = OLY_QUIZ.map((item, idx) => `
+                <div class="quiz-card" id="qcard-${idx}">
+                    <div class="quiz-q">${item.q}</div>
+                    <div class="quiz-opts">
+                        ${item.opts.map((opt, oi) => `<button class="quiz-opt" onclick="pickQuiz(${idx}, ${oi}, this)">${opt}</button>`).join('')}
+                    </div>
+                    <div class="quiz-exp" id="qexp-${idx}">${item.exp}</div>
+                </div>
+            `).join('');
+        }
+
+        function pickQuiz(qIdx, optIdx, btn) {
+            const card = document.getElementById(`qcard-${qIdx}`);
+            const buttons = card.querySelectorAll('.quiz-opt');
+            buttons.forEach(b => b.disabled = true);
+
+            const correctIdx = OLY_QUIZ[qIdx].ans;
+            if (optIdx === correctIdx) { btn.classList.add('correct'); qCorrect++; }
+            else { btn.classList.add('wrong'); buttons[correctIdx].classList.add('correct'); }
+
+            document.getElementById(`qexp-${qIdx}`).classList.add('show');
+            qAnswered++;
+            const score20 = ((qCorrect / OLY_QUIZ.length) * 20).toFixed(1).replace('.0', '');
+            document.getElementById('quizScoreBadge').textContent = `نمره: ${toFa(score20)} از ۲۰`;
+
+            if (qAnswered === OLY_QUIZ.length) {
+                if (timerInt) { clearInterval(timerInt); timerInt = null; document.getElementById('btnTimerToggle').textContent = 'شروع'; }
+                const pct = Math.round((qCorrect / OLY_QUIZ.length) * 100);
+                document.getElementById('quizFinalTitle').textContent = pct >= 80 ? '🏆 مدال طلای تیزهوشان!' : '👏 تلاش عالی بود!';
+                document.getElementById('quizFinalMsg').textContent = `نمره شما: ${toFa(score20)} از ۲۰ (${toFa(pct)}٪ • ${toFa(qCorrect)} پاسخ درست از ۶ سوال)`;
+                document.getElementById('quizSummary').classList.add('show');
+            }
+        }
+
+        /* ==================== راه‌اندازی اولیه ==================== */
+        window.onload = function () {
+            drawDiagLab();
+            drawZigLab();
+            resetStar();
+            renderFutureCards();
+            renderQuiz();
+        };
+    </script>
+
+<!-- نوار بازگشت به فهرست فصل ۳ -->
+<style>
+  #ch3-nav-bar { width: 100%; box-sizing: border-box; direction: rtl; background: linear-gradient(90deg, #0f172a, #1e293b); border-bottom: 1px solid rgba(148, 163, 184, 0.25); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: Vazirmatn, Tahoma, system-ui, sans-serif; flex-shrink: 0; position: relative; z-index: 9999; }
+  #ch3-nav-bar * { box-sizing: border-box; }
+  .ch3-back-btn { display: inline-flex; align-items: center; gap: 6px; background: #2563eb; color: #fff !important; text-decoration: none !important; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; transition: background 0.2s, transform 0.15s; white-space: nowrap; }
+  .ch3-back-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .ch3-quick-links { display: flex; align-items: center; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+  .ch3-qlink { color: #cbd5e1 !important; text-decoration: none !important; font-size: 12px; padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); white-space: nowrap; transition: background 0.2s, color 0.2s; }
+  .ch3-qlink:hover { background: rgba(255, 255, 255, 0.16); color: #fff !important; }
+  .ch3-qlink.ch3-active { background: #f59e0b; color: #0f172a !important; font-weight: 700; border-color: #f59e0b; }
+  @media print { #ch3-nav-bar { display: none !important; } }
+</style>
+<nav id="ch3-nav-bar" aria-label="ناوبری فصل سوم">
+  <a href="index.html" class="ch3-back-btn">🏠 بازگشت به فهرست فصل ۳</a>
+  <div class="ch3-quick-links">
+    <a href="lesson1.html" class="ch3-qlink" data-file="lesson1.html">درس ۱</a>
+    <a href="lesson2.html" class="ch3-qlink" data-file="lesson2.html">درس ۲</a>
+    <a href="lesson3.html" class="ch3-qlink" data-file="lesson3.html">درس ۳</a>
+    <a href="lesson4.html" class="ch3-qlink" data-file="lesson4.html">درس ۴</a>
+    <a href="olympiad.html" class="ch3-qlink" data-file="olympiad.html">⭐ تیزهوشان</a>
+  </div>
+</nav>
+<script>
+  (function () {
+    var nav = document.getElementById('ch3-nav-bar');
+    if (nav && document.body.firstChild !== nav) { document.body.insertBefore(nav, document.body.firstChild); }
+    var current = (window.location.pathname.split('/').pop() || '').toLowerCase();
+    document.querySelectorAll('#ch3-nav-bar .ch3-qlink').forEach(function (el) {
+      if (el.getAttribute('data-file') === current) el.classList.add('ch3-active');
+    });
+  })();
+</script>
+
+</body>
+</html>
